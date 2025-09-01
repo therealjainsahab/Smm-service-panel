@@ -1,0 +1,1366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Advanced SMM Panel | Social Media Marketing</title>
+    <style>
+        /* CSS Variables for Theming */
+        :root {
+            --primary: #4361ee;
+            --secondary: #3a0ca3;
+            --success: #4cc9f0;
+            --warning: #f72585;
+            --info: #7209b7;
+            --light: #f8f9fa;
+            --dark: #212529;
+            --background: #ffffff;
+            --text: #333333;
+            --card-bg: #f8f9fa;
+            --shadow: rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+
+        /* Dark Theme Variables */
+        [data-theme="dark"] {
+            --background: #121212;
+            --text: #f8f9fa;
+            --card-bg: #1e1e1e;
+            --shadow: rgba(255, 255, 255, 0.05);
+        }
+
+        /* Global Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            transition: var(--transition);
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--background);
+            color: var(--text);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        /* Typography */
+        h1, h2, h3, h4, h5, h6 {
+            margin-bottom: 1rem;
+            line-height: 1.2;
+        }
+
+        p {
+            margin-bottom: 1rem;
+        }
+
+        a {
+            color: var(--primary);
+            text-decoration: none;
+        }
+
+        /* Button Styles */
+        .btn {
+            display: inline-block;
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 4px;
+            background-color: var(--primary);
+            color: white;
+            cursor: pointer;
+            font-weight: 600;
+            text-align: center;
+            transition: var(--transition);
+        }
+
+        .btn:hover {
+            background-color: var(--secondary);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px var(--shadow);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            border: 2px solid var(--primary);
+            color: var(--primary);
+        }
+
+        .btn-outline:hover {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        /* Card Styles */
+        .card {
+            background-color: var(--card-bg);
+            border-radius: 8px;
+            box-shadow: 0 4px 12px var(--shadow);
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            transition: var(--transition);
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 24px var(--shadow);
+        }
+
+        /* Form Styles */
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            background-color: var(--card-bg);
+            color: var(--text);
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(67, 97, 238, 0.2);
+        }
+
+        /* Header Styles */
+        header {
+            background-color: var(--card-bg);
+            box-shadow: 0 2px 10px var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+
+        .nav-links li {
+            margin-left: 1.5rem;
+        }
+
+        .nav-links a {
+            color: var(--text);
+            font-weight: 600;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .theme-toggle {
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 1.2rem;
+            color: var(--text);
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 80vh;
+            display: flex;
+            align-items: center;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 600px;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+            animation: fadeInUp 1s ease;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            animation: fadeInUp 1s ease 0.2s both;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            animation: fadeInUp 1s ease 0.4s both;
+        }
+
+        .hero-bg {
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 50%;
+            height: 100%;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0,0 L100,0 L100,100 Z" fill="rgba(255,255,255,0.1)"/></svg>');
+            background-size: cover;
+        }
+
+        /* Services Section */
+        .services {
+            padding: 5rem 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .service-card {
+            perspective: 1000px;
+            height: 200px;
+        }
+
+        .service-card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            text-align: center;
+            transition: transform 0.6s;
+            transform-style: preserve-3d;
+        }
+
+        .service-card:hover .service-card-inner {
+            transform: rotateY(180deg);
+        }
+
+        .service-card-front,
+        .service-card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            -webkit-backface-visibility: hidden;
+            backface-visibility: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            border-radius: 8px;
+            padding: 1.5rem;
+        }
+
+        .service-card-front {
+            background-color: var(--card-bg);
+            box-shadow: 0 4px 12px var(--shadow);
+        }
+
+        .service-card-back {
+            background-color: var(--primary);
+            color: white;
+            transform: rotateY(180deg);
+        }
+
+        .service-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        /* Dashboard Styles */
+        .dashboard {
+            display: none;
+            padding: 2rem 0;
+        }
+
+        .dashboard-container {
+            display: grid;
+            grid-template-columns: 250px 1fr;
+            gap: 2rem;
+        }
+
+        .sidebar {
+            background-color: var(--card-bg);
+            border-radius: 8px;
+            padding: 1.5rem;
+            box-shadow: 0 4px 12px var(--shadow);
+        }
+
+        .sidebar-menu {
+            list-style: none;
+        }
+
+        .sidebar-menu li {
+            margin-bottom: 0.5rem;
+        }
+
+        .sidebar-menu a {
+            display: block;
+            padding: 0.75rem;
+            border-radius: 4px;
+            color: var(--text);
+            font-weight: 600;
+        }
+
+        .sidebar-menu a:hover,
+        .sidebar-menu a.active {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        .dashboard-content {
+            background-color: var(--card-bg);
+            border-radius: 8px;
+            padding: 1.5rem;
+            box-shadow: 0 4px 12px var(--shadow);
+        }
+
+        .dashboard-section {
+            display: none;
+        }
+
+        .dashboard-section.active {
+            display: block;
+        }
+
+        /* Table Styles */
+        .table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 1.5rem;
+        }
+
+        .table th,
+        .table td {
+            padding: 0.75rem;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .table th {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        .table tr:hover {
+            background-color: rgba(67, 97, 238, 0.1);
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 0.25rem 0.5rem;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        .badge-success {
+            background-color: #28a745;
+            color: white;
+        }
+
+        .badge-warning {
+            background-color: #ffc107;
+            color: #212529;
+        }
+
+        .badge-danger {
+            background-color: #dc3545;
+            color: white;
+        }
+
+        /* Form Styles */
+        .price-calculator {
+            background-color: var(--card-bg);
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 4px 12px var(--shadow);
+        }
+
+        .calculator-result {
+            margin-top: 1rem;
+            padding: 1rem;
+            background-color: rgba(67, 97, 238, 0.1);
+            border-radius: 4px;
+            font-weight: 600;
+        }
+
+        /* Footer Styles */
+        footer {
+            background-color: var(--card-bg);
+            padding: 3rem 0;
+            margin-top: 3rem;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+        }
+
+        .footer-section h3 {
+            margin-bottom: 1.5rem;
+            color: var(--primary);
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-links a {
+            color: var(--text);
+        }
+
+        .footer-links a:hover {
+            color: var(--primary);
+        }
+
+        .copyright {
+            text-align: center;
+            margin-top: 3rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid #ddd;
+        }
+
+        /* Auth Modals */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 2000;
+            overflow: auto;
+        }
+
+        .modal-content {
+            background-color: var(--card-bg);
+            margin: 10% auto;
+            padding: 2rem;
+            border-radius: 8px;
+            max-width: 500px;
+            position: relative;
+            animation: modalFadeIn 0.3s ease;
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        .auth-tabs {
+            display: flex;
+            margin-bottom: 1.5rem;
+        }
+
+        .auth-tab {
+            flex: 1;
+            text-align: center;
+            padding: 1rem;
+            cursor: pointer;
+            border-bottom: 2px solid transparent;
+        }
+
+        .auth-tab.active {
+            border-bottom: 2px solid var(--primary);
+            font-weight: 600;
+        }
+
+        .auth-form {
+            display: none;
+        }
+
+        .auth-form.active {
+            display: block;
+        }
+
+        .social-login {
+            margin-top: 1.5rem;
+            text-align: center;
+        }
+
+        .social-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .social-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: #f8f9fa;
+            color: var(--text);
+            border: 1px solid #ddd;
+        }
+
+        .social-btn:hover {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes modalFadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Responsive Styles */
+        @media (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+            }
+
+            .nav-links {
+                margin-top: 1rem;
+            }
+
+            .nav-links li {
+                margin-left: 1rem;
+                margin-right: 1rem;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+            }
+
+            .dashboard-container {
+                grid-template-columns: 1fr;
+            }
+
+            .sidebar {
+                margin-bottom: 1.5rem;
+            }
+
+            .services-grid {
+                grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <nav class="navbar">
+                <div class="logo">SMMPanel</div>
+                <ul class="nav-links">
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#services">Services</a></li>
+                    <li><a href="#pricing">Pricing</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                    <li><a href="#" id="login-btn">Login</a></li>
+                    <li><a href="#" id="signup-btn">Sign Up</a></li>
+                </ul>
+                <button class="theme-toggle" id="theme-toggle">🌙</button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container">
+            <div class="hero-content">
+                <h1>Boost Your Social Media Presence</h1>
+                <p>Get real followers, likes, views and engagement across all major social media platforms at the most affordable prices.</p>
+                <div class="hero-buttons">
+                    <a href="#services" class="btn">Explore Services</a>
+                    <a href="#" id="hero-signup" class="btn btn-outline">Get Started</a>
+                </div>
+            </div>
+        </div>
+        <div class="hero-bg"></div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services" id="services">
+        <div class="container">
+            <div class="section-title">
+                <h2>Our Services</h2>
+                <p>We provide high-quality social media marketing services for all major platforms</p>
+            </div>
+            <div class="services-grid" id="services-grid">
+                <!-- Services will be dynamically added here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Dashboard Section (Hidden by default) -->
+    <section class="dashboard" id="dashboard">
+        <div class="container">
+            <div class="dashboard-container">
+                <aside class="sidebar">
+                    <div class="user-info">
+                        <h3 id="username">John Doe</h3>
+                        <p>Balance: $<span id="user-balance">50.00</span></p>
+                    </div>
+                    <ul class="sidebar-menu">
+                        <li><a href="#orders" class="active">Place Order</a></li>
+                        <li><a href="#order-history">Order History</a></li>
+                        <li><a href="#wallet">Wallet</a></li>
+                        <li><a href="#api">API</a></li>
+                        <li><a href="#support">Support</a></li>
+                        <li><a href="#" id="logout-btn">Logout</a></li>
+                    </ul>
+                </aside>
+                <main class="dashboard-content">
+                    <div id="orders" class="dashboard-section active">
+                        <h2>Place New Order</h2>
+                        <div class="card">
+                            <form id="order-form">
+                                <div class="form-group">
+                                    <label for="service" class="form-label">Select Service</label>
+                                    <select id="service" class="form-control" required>
+                                        <option value="">Select a service</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="quantity" class="form-label">Quantity</label>
+                                    <input type="number" id="quantity" class="form-control" min="100" required>
+                                    <input type="range" id="quantity-range" min="100" max="10000" step="100" value="1000">
+                                </div>
+                                <div class="form-group">
+                                    <label for="url" class="form-label">URL</label>
+                                    <input type="url" id="url" class="form-control" placeholder="https://" required>
+                                </div>
+                                <div class="price-calculator">
+                                    <h4>Price Calculation</h4>
+                                    <p>Rate: $<span id="rate">0.00</span> per 1000</p>
+                                    <p>Total: $<span id="total">0.00</span></p>
+                                </div>
+                                <button type="submit" class="btn">Place Order</button>
+                            </form>
+                        </div>
+                    </div>
+                    <div id="order-history" class="dashboard-section">
+                        <h2>Order History</h2>
+                        <div class="card">
+                            <table class="table">
+                                <thead>
+                                    <tr>
+                                        <th>ID</th>
+                                        <th>Service</th>
+                                        <th>Quantity</th>
+                                        <th>Link</th>
+                                        <th>Date</th>
+                                        <th>Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="order-history-body">
+                                    <!-- Orders will be dynamically added here -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    <div id="wallet" class="dashboard-section">
+                        <h2>Wallet</h2>
+                        <div class="card">
+                            <div class="wallet-balance">
+                                <h3>Current Balance: $<span id="balance-amount">50.00</span></h3>
+                            </div>
+                            <form id="add-funds-form">
+                                <div class="form-group">
+                                    <label for="amount" class="form-label">Amount</label>
+                                    <input type="number" id="amount" class="form-control" min="10" step="5" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="payment-method" class="form-label">Payment Method</label>
+                                    <select id="payment-method" class="form-control" required>
+                                        <option value="">Select payment method</option>
+                                        <option value="paypal">PayPal</option>
+                                        <option value="razorpay">Razorpay</option>
+                                        <option value="stripe">Stripe</option>
+                                    </select>
+                                </div>
+                                <button type="submit" class="btn">Add Funds</button>
+                            </form>
+                        </div>
+                    </div>
+                    <div id="api" class="dashboard-section">
+                        <h2>API Integration</h2>
+                        <div class="card">
+                            <p>Use our API to integrate SMM services directly into your application.</p>
+                            <div class="form-group">
+                                <label for="api-key" class="form-label">Your API Key</label>
+                                <input type="text" id="api-key" class="form-control" value="76153793e8bcc9ae4fd3f4b01ca3ce76" readonly>
+                                <button class="btn" id="copy-api-key">Copy</button>
+                            </div>
+                            <h3>API Endpoints</h3>
+                            <pre><code>// Placeholder for API documentation</code></pre>
+                        </div>
+                    </div>
+                    <div id="support" class="dashboard-section">
+                        <h2>Support</h2>
+                        <div class="card">
+                            <form id="support-form">
+                                <div class="form-group">
+                                    <label for="subject" class="form-label">Subject</label>
+                                    <input type="text" id="subject" class="form-control" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="message" class="form-label">Message</label>
+                                    <textarea id="message" class="form-control" rows="5" required></textarea>
+                                </div>
+                                <button type="submit" class="btn">Submit</button>
+                            </form>
+                        </div>
+                    </div>
+                </main>
+            </div>
+        </div>
+    </section>
+
+    <!-- Auth Modals -->
+    <div id="auth-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <div class="auth-tabs">
+                <div class="auth-tab active" data-tab="login">Login</div>
+                <div class="auth-tab" data-tab="signup">Sign Up</div>
+            </div>
+            <form id="login-form" class="auth-form active">
+                <div class="form-group">
+                    <label for="login-email" class="form-label">Email</label>
+                    <input type="email" id="login-email" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label for="login-password" class="form-label">Password</label>
+                    <input type="password" id="login-password" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">
+                        <input type="checkbox" id="remember-me"> Remember me
+                    </label>
+                </div>
+                <button type="submit" class="btn">Login</button>
+                <p><a href="#" id="forgot-password">Forgot password?</a></p>
+            </form>
+            <form id="signup-form" class="auth-form">
+                <div class="form-group">
+                    <label for="signup-name" class="form-label">Full Name</label>
+                    <input type="text" id="signup-name" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label for="signup-email" class="form-label">Email</label>
+                    <input type="email" id="signup-email" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label for="signup-password" class="form-label">Password</label>
+                    <input type="password" id="signup-password" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label for="signup-confirm" class="form-label">Confirm Password</label>
+                    <input type="password" id="signup-confirm" class="form-control" required>
+                </div>
+                <button type="submit" class="btn">Sign Up</button>
+            </form>
+            <div class="social-login">
+                <p>Or sign in with</p>
+                <div class="social-buttons">
+                    <button class="social-btn">G</button>
+                    <button class="social-btn">F</button>
+                    <button class="social-btn">T</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>SMMPanel</h3>
+                    <p>The cheapest and most reliable SMM panel for all your social media marketing needs.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#services">Services</a></li>
+                        <li><a href="#pricing">Pricing</a></li>
+                        <li><a href="#about">About</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Services</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Instagram</a></li>
+                        <li><a href="#">YouTube</a></li>
+                        <li><a href="#">Twitter</a></li>
+                        <li><a href="#">TikTok</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Contact</h3>
+                    <ul class="footer-links">
+                        <li>Email: support@smmpanel.com</li>
+                        <li>WhatsApp: +1234567890</li>
+                        <li>Telegram: @smmpanel</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2025 SMMPanel. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // API Configuration
+        const API_KEY = '76153793e8bcc9ae4fd3f4b01ca3ce76';
+        const API_BASE_URL = 'https://api.cheapsmmglobal.com';
+
+        // DOM Elements
+        const themeToggle = document.getElementById('theme-toggle');
+        const authModal = document.getElementById('auth-modal');
+        const loginBtn = document.getElementById('login-btn');
+        const signupBtn = document.getElementById('signup-btn');
+        const heroSignup = document.getElementById('hero-signup');
+        const closeModal = document.querySelector('.close-modal');
+        const authTabs = document.querySelectorAll('.auth-tab');
+        const authForms = document.querySelectorAll('.auth-form');
+        const loginForm = document.getElementById('login-form');
+        const signupForm = document.getElementById('signup-form');
+        const dashboard = document.getElementById('dashboard');
+        const servicesGrid = document.getElementById('services-grid');
+        const serviceSelect = document.getElementById('service');
+        const quantityInput = document.getElementById('quantity');
+        const quantityRange = document.getElementById('quantity-range');
+        const rateElement = document.getElementById('rate');
+        const totalElement = document.getElementById('total');
+        const orderForm = document.getElementById('order-form');
+        const orderHistoryBody = document.getElementById('order-history-body');
+        const dashboardSections = document.querySelectorAll('.dashboard-section');
+        const sidebarLinks = document.querySelectorAll('.sidebar-menu a');
+        const logoutBtn = document.getElementById('logout-btn');
+        const addFundsForm = document.getElementById('add-funds-form');
+        const copyApiKeyBtn = document.getElementById('copy-api-key');
+        const supportForm = document.getElementById('support-form');
+
+        // Service Data
+        const services = [
+            { id: 1, name: 'Twitter Followers', icon: '🐦', rate: 2.50, min: 100, max: 10000, category: 'Twitter' },
+            { id: 2, name: 'YouTube Views', icon: '📺', rate: 1.20, min: 100, max: 50000, category: 'YouTube' },
+            { id: 3, name: 'Instagram Likes', icon: '📸', rate: 0.90, min: 100, max: 10000, category: 'Instagram' },
+            { id: 4, name: 'TikTok Followers', icon: '🎵', rate: 3.00, min: 100, max: 20000, category: 'TikTok' },
+            { id: 5, name: 'LinkedIn Connections', icon: '💼', rate: 4.50, min: 50, max: 5000, category: 'LinkedIn' },
+            { id: 6, name: 'Telegram Members', icon: '✈️', rate: 2.00, min: 100, max: 10000, category: 'Telegram' },
+            { id: 7, name: 'Spotify Plays', icon: '🎵', rate: 1.50, min: 100, max: 50000, category: 'Spotify' },
+            { id: 8, name: 'SoundCloud Plays', icon: '🔊', rate: 1.00, min: 100, max: 50000, category: 'SoundCloud' },
+            { id: 9, name: 'Twitch Followers', icon: '🎮', rate: 3.50, min: 100, max: 10000, category: 'Twitch' },
+            { id: 10, name: 'Discord Members', icon: '🐙', rate: 2.80, min: 100, max: 10000, category: 'Discord' },
+            { id: 11, name: 'Reddit Upvotes', icon: '👾', rate: 1.80, min: 100, max: 5000, category: 'Reddit' },
+            { id: 12, name: 'Pinterest Followers', icon: '📌', rate: 2.20, min: 100, max: 10000, category: 'Pinterest' },
+            { id: 13, name: 'Apple Music Plays', icon: '🎵', rate: 1.70, min: 100, max: 50000, category: 'Apple Music' },
+            { id: 14, name: 'Website Traffic', icon: '🌐', rate: 0.50, min: 100, max: 100000, category: 'Traffic' },
+            { id: 15, name: 'Facebook Likes', icon: '👍', rate: 1.10, min: 100, max: 10000, category: 'Facebook' }
+        ];
+
+        // Dummy Order Data
+        const dummyOrders = [
+            { id: 1001, service: 'Instagram Likes', quantity: 1000, link: 'https://instagram.com/p/ABC123', date: '2025-08-25', status: 'Completed' },
+            { id: 1002, service: 'Twitter Followers', quantity: 500, link: 'https://twitter.com/user', date: '2025-08-26', status: 'In Progress' },
+            { id: 1003, service: 'YouTube Views', quantity: 5000, link: 'https://youtube.com/video', date: '2025-08-27', status: 'Pending' }
+        ];
+
+        // Initialize Application
+        function init() {
+            loadTheme();
+            renderServices();
+            populateServiceDropdown();
+            setupEventListeners();
+            updatePriceCalculator();
+            loadOrderHistory();
+        }
+
+        // Set up event listeners
+        function setupEventListeners() {
+            // Theme toggle
+            themeToggle.addEventListener('click', toggleTheme);
+            
+            // Auth modals
+            loginBtn.addEventListener('click', openAuthModal);
+            signupBtn.addEventListener('click', openAuthModal);
+            heroSignup.addEventListener('click', openAuthModal);
+            closeModal.addEventListener('click', closeAuthModal);
+            
+            // Auth tabs
+            authTabs.forEach(tab => {
+                tab.addEventListener('click', () => {
+                    const tabName = tab.getAttribute('data-tab');
+                    switchAuthTab(tabName);
+                });
+            });
+            
+            // Auth forms
+            loginForm.addEventListener('submit', handleLogin);
+            signupForm.addEventListener('submit', handleSignup);
+            
+            // Order form
+            quantityInput.addEventListener('input', updatePriceCalculator);
+            quantityRange.addEventListener('input', updatePriceCalculator);
+            serviceSelect.addEventListener('change', updatePriceCalculator);
+            orderForm.addEventListener('submit', handleOrderSubmit);
+            
+            // Dashboard navigation
+            sidebarLinks.forEach(link => {
+                link.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    const target = link.getAttribute('href').substring(1);
+                    switchDashboardSection(target);
+                });
+            });
+            
+            // Logout
+            logoutBtn.addEventListener('click', handleLogout);
+            
+            // Wallet
+            addFundsForm.addEventListener('submit', handleAddFunds);
+            
+            // API
+            copyApiKeyBtn.addEventListener('click', copyApiKey);
+            
+            // Support
+            supportForm.addEventListener('submit', handleSupportSubmit);
+            
+            // Close modal when clicking outside
+            window.addEventListener('click', (e) => {
+                if (e.target === authModal) {
+                    closeAuthModal();
+                }
+            });
+        }
+
+        // Theme functionality
+        function loadTheme() {
+            const savedTheme = localStorage.getItem('theme') || 'light';
+            document.documentElement.setAttribute('data-theme', savedTheme);
+            updateThemeToggleIcon(savedTheme);
+        }
+
+        function toggleTheme() {
+            const currentTheme = document.documentElement.getAttribute('data-theme');
+            const newTheme = currentTheme === 'light' ? 'dark' : 'light';
+            document.documentElement.setAttribute('data-theme', newTheme);
+            localStorage.setItem('theme', newTheme);
+            updateThemeToggleIcon(newTheme);
+        }
+
+        function updateThemeToggleIcon(theme) {
+            themeToggle.textContent = theme === 'light' ? '🌙' : '☀️';
+        }
+
+        // Auth modal functionality
+        function openAuthModal(e) {
+            e.preventDefault();
+            authModal.style.display = 'block';
+        }
+
+        function closeAuthModal() {
+            authModal.style.display = 'none';
+        }
+
+        function switchAuthTab(tabName) {
+            authTabs.forEach(tab => {
+                if (tab.getAttribute('data-tab') === tabName) {
+                    tab.classList.add('active');
+                } else {
+                    tab.classList.remove('active');
+                }
+            });
+
+            authForms.forEach(form => {
+                if (form.id === `${tabName}-form`) {
+                    form.classList.add('active');
+                } else {
+                    form.classList.remove('active');
+                }
+            });
+        }
+
+        function handleLogin(e) {
+            e.preventDefault();
+            const email = document.getElementById('login-email').value;
+            const password = document.getElementById('login-password').value;
+            const rememberMe = document.getElementById('remember-me').checked;
+
+            // Placeholder for API authentication
+            authenticateUser(email, password, rememberMe);
+        }
+
+        function handleSignup(e) {
+            e.preventDefault();
+            const name = document.getElementById('signup-name').value;
+            const email = document.getElementById('signup-email').value;
+            const password = document.getElementById('signup-password').value;
+            const confirm = document.getElementById('signup-confirm').value;
+
+            if (password !== confirm) {
+                alert('Passwords do not match!');
+                return;
+            }
+
+            // Placeholder for API registration
+            registerUser(name, email, password);
+        }
+
+        // API Placeholder Functions
+        function authenticateUser(email, password, rememberMe) {
+            // Placeholder for actual API call
+            console.log('Authenticating user:', email);
+            
+            // Simulate API call
+            setTimeout(() => {
+                // For demo purposes, just show the dashboard
+                showDashboard();
+                closeAuthModal();
+                
+                // Store user data (in a real app, you'd use a more secure method)
+                localStorage.setItem('user', JSON.stringify({
+                    name: 'John Doe',
+                    email: email,
+                    balance: 50.00
+                }));
+                
+                updateUserInfo();
+            }, 1000);
+        }
+
+        function registerUser(name, email, password) {
+            // Placeholder for actual API call
+            console.log('Registering user:', name, email);
+            
+            // Simulate API call
+            setTimeout(() => {
+                // Switch to login tab after successful registration
+                switchAuthTab('login');
+                alert('Registration successful! Please login.');
+            }, 1000);
+        }
+
+        function showDashboard() {
+            document.querySelector('header').style.display = 'block';
+            document.querySelector('.hero').style.display = 'none';
+            document.querySelector('.services').style.display = 'none';
+            document.querySelector('footer').style.display = 'block';
+            dashboard.style.display = 'block';
+        }
+
+        function updateUserInfo() {
+            const userData = JSON.parse(localStorage.getItem('user') || '{}');
+            if (userData.name) {
+                document.getElementById('username').textContent = userData.name;
+                document.getElementById('user-balance').textContent = userData.balance.toFixed(2);
+                document.getElementById('balance-amount').textContent = userData.balance.toFixed(2);
+            }
+        }
+
+        function handleLogout() {
+            localStorage.removeItem('user');
+            document.querySelector('header').style.display = 'flex';
+            document.querySelector('.hero').style.display = 'flex';
+            document.querySelector('.services').style.display = 'block';
+            document.querySelector('footer').style.display = 'block';
+            dashboard.style.display = 'none';
+        }
+
+        // Services functionality
+        function renderServices() {
+            servicesGrid.innerHTML = '';
+            services.forEach(service => {
+                const serviceCard = document.createElement('div');
+                serviceCard.className = 'service-card';
+                serviceCard.innerHTML = `
+                    <div class="service-card-inner">
+                        <div class="service-card-front">
+                            <div class="service-icon">${service.icon}</div>
+                            <h3>${service.name}</h3>
+                            <p>Starting at $${service.rate}/1000</p>
+                        </div>
+                        <div class="service-card-back">
+                            <h3>${service.name}</h3>
+                            <p>Min: ${service.min}</p>
+                            <p>Max: ${service.max}</p>
+                            <p>Rate: $${service.rate}/1000</p>
+                            <button class="btn" data-service="${service.id}">Order Now</button>
+                        </div>
+                    </div>
+                `;
+                servicesGrid.appendChild(serviceCard);
+            });
+
+            // Add event listeners to order buttons
+            document.querySelectorAll('.service-card .btn').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    const serviceId = btn.getAttribute('data-service');
+                    openAuthModal(e);
+                });
+            });
+        }
+
+        function populateServiceDropdown() {
+            serviceSelect.innerHTML = '<option value="">Select a service</option>';
+            services.forEach(service => {
+                const option = document.createElement('option');
+                option.value = service.id;
+                option.textContent = `${service.name} - $${service.rate}/1000`;
+                option.setAttribute('data-rate', service.rate);
+                serviceSelect.appendChild(option);
+            });
+        }
+
+        function updatePriceCalculator() {
+            // Sync quantity inputs
+            quantityInput.value = quantityRange.value;
+            quantityRange.value = quantityInput.value;
+
+            // Get selected service
+            const selectedOption = serviceSelect.options[serviceSelect.selectedIndex];
+            if (!selectedOption || !selectedOption.value) {
+                rateElement.textContent = '0.00';
+                totalElement.textContent = '0.00';
+                return;
+            }
+
+            const rate = parseFloat(selectedOption.getAttribute('data-rate'));
+            const quantity = parseInt(quantityInput.value);
+            
+            rateElement.textContent = rate.toFixed(2);
+            totalElement.textContent = ((rate * quantity) / 1000).toFixed(2);
+        }
+
+        function handleOrderSubmit(e) {
+            e.preventDefault();
+            
+            const serviceId = serviceSelect.value;
+            const quantity = quantityInput.value;
+            const url = document.getElementById('url').value;
+            
+            if (!serviceId || !quantity || !url) {
+                alert('Please fill all fields');
+                return;
+            }
+
+            // Placeholder for API order submission
+            submitOrder(serviceId, quantity, url);
+        }
+
+        function submitOrder(serviceId, quantity, url) {
+            // Placeholder for actual API call
+            console.log('Submitting order:', serviceId, quantity, url);
+            
+            // Find service details
+            const service = services.find(s => s.id === parseInt(serviceId));
+            
+            // Simulate API call
+            setTimeout(() => {
+                // Add to order history
+                const newOrder = {
+                    id: Math.floor(1000 + Math.random() * 9000),
+                    service: service.name,
+                    quantity: quantity,
+                    link: url,
+                    date: new Date().toISOString().split('T')[0],
+                    status: 'Pending'
+                };
+                
+                dummyOrders.unshift(newOrder);
+                loadOrderHistory();
+                
+                // Show success message
+                alert('Order placed successfully!');
+                
+                // Reset form
+                orderForm.reset();
+                updatePriceCalculator();
+            }, 1000);
+        }
+
+        function loadOrderHistory() {
+            orderHistoryBody.innerHTML = '';
+            dummyOrders.forEach(order => {
+                const row = document.createElement('tr');
+                
+                // Determine status badge class
+                let statusClass = 'badge-warning';
+                if (order.status === 'Completed') statusClass = 'badge-success';
+                if (order.status === 'Cancelled') statusClass = 'badge-danger';
+                
+                row.innerHTML = `
+                    <td>${order.id}</td>
+                    <td>${order.service}</td>
+                    <td>${order.quantity}</td>
+                    <td><a href="${order.link}" target="_blank">View</a></td>
+                    <td>${order.date}</td>
+                    <td><span class="badge ${statusClass}">${order.status}</span></td>
+                `;
+                orderHistoryBody.appendChild(row);
+            });
+        }
+
+        function switchDashboardSection(sectionId) {
+            // Update active link
+            sidebarLinks.forEach(link => {
+                if (link.getAttribute('href') === `#${sectionId}`) {
+                    link.classList.add('active');
+                } else {
+                    link.classList.remove('active');
+                }
+            });
+            
+            // Show active section
+            dashboardSections.forEach(section => {
+                if (section.id === sectionId) {
+                    section.classList.add('active');
+                } else {
+                    section.classList.remove('active');
+                }
+            });
+        }
+
+        function handleAddFunds(e) {
+            e.preventDefault();
+            
+            const amount = document.getElementById('amount').value;
+            const method = document.getElementById('payment-method').value;
+            
+            if (!amount || !method) {
+                alert('Please fill all fields');
+                return;
+            }
+            
+            // Placeholder for payment processing
+            processPayment(amount, method);
+        }
+
+        function processPayment(amount, method) {
+            // Placeholder for actual payment processing
+            console.log('Processing payment:', amount, method);
+            
+            // Simulate API call
+            setTimeout(() => {
+                // Update user balance
+                const userData = JSON.parse(localStorage.getItem('user') || '{}');
+                userData.balance = (parseFloat(userData.balance) + parseFloat(amount)).toFixed(2);
+                localStorage.setItem('user', JSON.stringify(userData));
+                
+                // Update UI
+                updateUserInfo();
+                
+                // Show success message
+                alert(`$${amount} added to your wallet successfully!`);
+                
+                // Reset form
+                addFundsForm.reset();
+            }, 1000);
+        }
+
+        function copyApiKey() {
+            const apiKeyInput = document.getElementById('api-key');
+            apiKeyInput.select();
+            document.execCommand('copy');
+            alert('API key copied to clipboard!');
+        }
+
+        function handleSupportSubmit(e) {
+            e.preventDefault();
+            
+            const subject = document.getElementById('subject').value;
+            const message = document.getElementById('message').value;
+            
+            if (!subject || !message) {
+                alert('Please fill all fields');
+                return;
+            }
+            
+            // Placeholder for support ticket submission
+            submitSupportTicket(subject, message);
+        }
+
+        function submitSupportTicket(subject, message) {
+            // Placeholder for actual API call
+            console.log('Submitting support ticket:', subject, message);
+            
+            // Simulate API call
+            setTimeout(() => {
+                // Show success message
+                alert('Support ticket submitted successfully! We will get back to you soon.');
+                
+                // Reset form
+                supportForm.reset();
+            }, 1000);
+        }
+
+        // Initialize the application when DOM is loaded
+        document.addEventListener('DOMContentLoaded', init);
+    </script>
+</body>
+</html>
